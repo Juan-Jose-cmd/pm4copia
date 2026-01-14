@@ -1,0 +1,15 @@
+import { v2 as cloudinary } from 'cloudinary';
+import { environment } from './envionment';
+
+
+
+export const CloudinaryConfig = {
+  provide: 'CLAUDINARY',
+  useFactory: () => {
+    return cloudinary.config({
+      cloud_name: environment.CLOUDINARY_CLOUD_NAME,
+      api_key: environment.CLOUDINARY_CLOUD_KEY,
+      api_secret: environment.CLOUDINARY_CLOUD_SECRET,
+    });
+  },
+};
